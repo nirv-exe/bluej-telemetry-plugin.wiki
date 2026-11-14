@@ -1,4 +1,4 @@
-Welcome to the wiki for Group 7's BlueJ Telemetry Collection plugin!
+Welcome to the wiki for Group 7's BlueJ Telemetry Data Collection plugin!
 
 Members:
 1. Nirav Paltoo
