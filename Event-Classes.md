@@ -1,3 +1,5 @@
+This page relates to project classes that are responsible for the recording of events that occur within BlueJ.
+
 1. ClassModificationEvent
 Represents a modification made to a class within the BlueJ project. It stores the name of the affected class and provides a description of the modification. This event is used to record changes to existing classes.
 
