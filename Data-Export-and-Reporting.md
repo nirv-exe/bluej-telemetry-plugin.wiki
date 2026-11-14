@@ -7,10 +7,11 @@ Methods:
 * export(List<TelemetryEvent> events, String projectName): Defines the method that implementing exporter classes must use to export telemetry events for a specified project.
 
 **(2) JsonExporter:**
-Responsible for exporting collected telemetry data into a JSON file. It includes project information, session statistics, compilation metrics, compilation intervals, and individual telemetry events with their associated details. The generated JSON file uses pretty printing to make the exported data easier to read.
+Responsible for exporting collected telemetry data into a formatted JSON file. It includes the Student ID, project name, session duration, active coding time, idle time, compilation statistics, compilation intervals, and individual telemetry events with their associated details. The exporter uses the TelemetryReportAggregator to calculate session statistics and Gson to generate the JSON output. Generated reports are saved to the specified output directory using the project name and session timestamp.
 
 Methods:
-* export(List<TelemetryEvent> events, String projectName): Converts telemetry events and calculated session statistics into a formatted JSON report. It includes project information, compilation metrics, compilation intervals, timestamps, and individual event details. The report is saved to a JSON file named using the project name and session timestamp.
+* setStudentId(String studentId): Sets the Student ID to be included in generated JSON reports. It ignores null or blank values and removes leading and trailing whitespace from valid IDs.
+* export(List<TelemetryEvent> events, String projectName, File outputDirectory): Generates a JSON report containing project information, Student ID, session statistics, compilation intervals, and individual telemetry events. It uses TelemetryReportAggregator to calculate summary statistics and Gson to format the output. The report is saved in the specified output directory using the project name and timestamp of the first recorded event. If the event list is null or empty, no report is generated. If writing the file fails, an UncheckedIOException is thrown.
 
 **(3) PdfExporter:**
 Responsible for generating a PDF telemetry report for a BlueJ project session. The report includes session summary metrics, compilation statistics, a breakdown of compilation errors, and a timeline of class creation events. It uses the PDFBox library to generate and save the report.
