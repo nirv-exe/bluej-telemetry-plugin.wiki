@@ -1,14 +1,16 @@
 This page outlines the main classes related to telemetry management, as well a short description of their respective functionalities.
 
 **(1) TelemetryExtension:**
-The main entry point of the BlueJ Telemetry Plugin. It initializes the telemetry storage and registers the various listeners responsible for monitoring class modifications, editor activity, compilations, program execution, and project lifecycle events. It also configures the JSON and PDF exporters and handles the cleanup of listeners when the extension terminates.
+The TelemetryExtension class serves as the main entry point for the BlueJ Telemetry Plugin. It initializes the telemetry storage, registers the various listeners responsible for collecting project activity, compilation, execution, and editor interaction data, and configures the JSON and PDF exporters. It also adds an option to BlueJ's Tools menu that allows users to enter and save their Student ID, which is included in the generated JSON reports.
 
 Methods:
-* startup(BlueJ bluej): Initializes the plugin, creates telemetry storage, and registers the various listeners with BlueJ. It also configures the JSON and PDF exporters.
+* startup(BlueJ bluej): Initializes the plugin, creates telemetry storage, and registers the various listeners responsible for collecting project activity. It also configures the JSON and PDF exporters and adds a Student ID option to BlueJ's Tools menu.
+* getToolsMenuItem(BPackage pkg): Creates and returns a menu item in BlueJ's Tools menu that allows users to set their Student ID.
+* setOnAction(e): Handles selection of the Student ID menu option by displaying an input dialog containing the currently saved ID. It validates the entered value and updates the JSON exporter and BlueJ's extension properties when a non-empty ID is provided.
 * isCompatible(): Indicates whether the extension is compatible with the current BlueJ environment. Always returns true.
 * getVersion(): Returns the current version number of the plugin.
 * getName(): Returns the name of the plugin.
-* terminate(): Removes all registered listeners when the plugin is stopped, ensuring that the extension is properly cleaned up.
+* terminate(): Removes all registered listeners when the extension is stopped, ensuring that the plugin is properly cleaned up.
 * getDescription(): Returns a short description of the plugin's functionality.
 * getURL(): Returns the URL associated with the extension. Currently returns null.
 
