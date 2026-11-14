@@ -1,7 +1,7 @@
 This page outlines the main classes related to telemetry management, as well a short description of their respective functionalities.
 
 **(1) TelemetryExtension:**
-The TelemetryExtension class serves as the main entry point for the BlueJ Telemetry Plugin. It initializes the telemetry storage, registers the various listeners responsible for collecting project activity, compilation, execution, and editor interaction data, and configures the JSON and PDF exporters. It also adds an option to BlueJ's Tools menu that allows users to enter and save their Student ID, which is included in the generated JSON reports.
+Serves as the main entry point for the BlueJ Telemetry Plugin. It initializes the telemetry storage, registers the various listeners responsible for collecting project activity, compilation, execution, and editor interaction data, and configures the JSON and PDF exporters. It also adds an option to BlueJ's Tools menu that allows users to enter and save their Student ID, which is included in the generated JSON reports.
 
 Methods:
 * startup(BlueJ bluej): Initializes the plugin, creates telemetry storage, and registers the various listeners responsible for collecting project activity. It also configures the JSON and PDF exporters and adds a Student ID option to BlueJ's Tools menu.
