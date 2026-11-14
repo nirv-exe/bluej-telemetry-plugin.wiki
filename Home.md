@@ -1,1 +1,6 @@
-Welcome to the bluej-telemetry-plugin wiki!
+Welcome to the wiki for Group 7's BlueJ Telemetry Collection plugin!
+
+Members:
+1. Nirav Paltoo
+2. Tyler Peters
+3. Jonathan St. Bernard
