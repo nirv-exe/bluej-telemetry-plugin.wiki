@@ -43,7 +43,7 @@ Execution tracking provides summaries rather than complete console output or exa
 ## Wiki Documentation
 The following pages explain the project's design, implementation and testing:
 
-- Class Diagrams](Class-Diagrams) — UML diagrams showing the plugin's architecture, event classes, listeners, and exporters.
+- [Class Diagrams](Class-Diagrams) — UML diagrams showing the plugin's architecture, event classes, listeners, and exporters.
 - [Event Classes](Event-Classes) — The telemetry event types used to represent recorded activities.
 - [Event Listeners and Tracking](Event-Listeners-and-Tracking) — How the plugin receives and processes BlueJ events.
 - [Telemetry Management](Telemetry-Management) — Storage and calculation of recorded telemetry.
