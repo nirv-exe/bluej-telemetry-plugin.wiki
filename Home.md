@@ -67,4 +67,4 @@ To generate the HTML API documentation locally, run:
 The generated documentation can then be opened from `target/reports/apidocs/index.html`.
 
 ## Demonstration Video
-**TODO: Add link**
+[COMP 3607   Group 7 Demonstration Video](https://youtu.be/lVNixiWgV2A)
