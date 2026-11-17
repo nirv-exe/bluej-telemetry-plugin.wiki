@@ -109,18 +109,3 @@ A high coverage percentage does not necessarily guarantee that every possible be
 ## JaCoCo Coverage Report
 <img width="1534" alt="image" src="https://github.com/user-attachments/assets/a92f52ab-38f7-412d-8236-a9654f4b4b7d" />
 <img width="1534" alt="image" src="https://github.com/user-attachments/assets/6744a108-e1cd-47ca-a187-3413e0755bb5" />
-<img width="1534" alt="image" src="https://github.com/user-attachments/assets/b418bfac-2734-45a1-8118-34943a202fd8" />
-<img width="1534" alt="image" src="https://github.com/user-attachments/assets/34672499-f0a5-49d4-bc57-c6ad23dde174" />
-<img width="1534" alt="image" src="https://github.com/user-attachments/assets/cc62a97a-5079-4415-b60f-1757bf107874" />
-<img width="1534" alt="image" src="https://github.com/user-attachments/assets/0e9a08ac-8fc8-47ea-8493-75e708d2450b" />
-<img width="1534" alt="image" src="https://github.com/user-attachments/assets/948d4ddc-8868-4f42-84fd-53f04c48cbd8" />
-<img width="1534" alt="image" src="https://github.com/user-attachments/assets/4692939d-a5b6-4267-9fe5-dcf4436e9277" />
-<img width="1534" alt="image" src="https://github.com/user-attachments/assets/96943917-5668-4ace-9230-d7c80cd49831" />
-<img width="1534" alt="image" src="https://github.com/user-attachments/assets/06c30b66-fac7-4242-b67b-ce7cd890047c" />
-<img width="1534" alt="image" src="https://github.com/user-attachments/assets/1cf7b035-5a23-4dde-9b7c-22708ab8590f" />
-<img width="1534" alt="image" src="https://github.com/user-attachments/assets/d951cb7e-a21d-4e25-a0d7-26146af921eb" />
-<img width="1534" alt="image" src="https://github.com/user-attachments/assets/0d2afab4-389e-42fe-8bf5-3c7c9323bb9f" />
-<img width="1534" alt="image" src="https://github.com/user-attachments/assets/be79aa9d-f436-4543-a42a-0950df9eb5eb" />
-
-
-
