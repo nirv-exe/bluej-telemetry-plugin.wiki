@@ -105,4 +105,82 @@ This demonstrates that the listener can execute different export implementations
 * Reduces direct dependencies on concrete exporter classes.
 * Makes the export functionality easier to maintain and extend.
 * Allows additional export implementations to be introduced without changing the export listener's underlying invocation logic.
- 
+
+# (3) Adapter Pattern
+## Overview
+The Adapter pattern allows components with different interfaces or representations to work together by providing an intermediary that translates between them.
+## Implementation
+The Adapter pattern is demonstrated through the integration between BlueJ's event system and the plugin's internal telemetry event system.
+
+BlueJ provides its own event classes and listener interfaces for notifications such as compilation, method execution, class modifications and package lifecycle changes. However, the plugin uses its own telemetry event classes to represent and store this information.
+
+Listener classes such as CompilationListener, ExecutionListener, ClassDataListener and ProjectLifecycleListener act as an intermediary between these two systems.
+
+They implement the appropriate BlueJ listener interfaces, receive framework-specific notifications, extract the relevant information and convert it into corresponding internal telemetry event objects.
+
+For example, ExecutionListener implements InvocationFinishedListener and receives InvocationFinishedEvent notifications. It interprets the execution outcome, extracts relevant information such as the method name and available return value, and creates either a successful or unsuccessful ExecutionEvent. The resulting event is then stored using TelemetryStorage.
+
+Similarly, CompilationListener converts BlueJ compilation notifications into CompilationEvent objects, while ClassDataListener converts class-related notifications into ClassModificationEvent objects.
+
+This creates an adaptation layer between BlueJ's external event representation and the plugin's internal telemetry model, allowing the telemetry system to process events consistently without directly depending on BlueJ's event classes.
+## Relevant Code
+### ExecutionListener.java
+
+The class implements BlueJ's execution-listener interface:
+
+`public class ExecutionListener implements InvocationFinishedListener`
+
+Its callback receives a BlueJ execution event:
+
+`@Override`
+`public void invocationFinished(InvocationFinishedEvent event) {`
+    `// Existing execution-event handling`
+`}`
+
+Within this method, the listener interprets the execution outcome and creates the corresponding internal telemetry event:
+
+`execEvent = ExecutionEvent.successfulExecution(...);`
+
+The resulting event is then recorded:
+
+`storage.addEvent(execEvent);`
+
+This demonstrates the translation of BlueJ's execution notification into the plugin's internal telemetry representation.
+
+### CompilationListener.java
+
+The class implements BlueJ's compilation-listener interface:
+
+`public class CompilationListener implements CompileListener`
+
+Its compileError() callback receives a BlueJ CompileEvent, extracts information such as the error message and affected line number, and creates an internal CompilationEvent:
+
+`CompilationEvent compEvent = CompilationEvent.failedCompilation(errorCode, errorMessage, lineNum);`
+
+`storage.addEvent(compEvent);`
+
+This demonstrates how external compilation information is converted into the plugin's own event representation.
+
+### ClassDataListener.java
+
+The class implements BlueJ's class-listener interface:
+
+`public class ClassDataListener implements ClassListener`
+
+Its classNameChanged() method receives a BlueJ ClassEvent, extracts the modified class name and creates a project-specific telemetry event:
+
+`String newName = event.getBClass().getName();`
+
+`ClassModificationEvent modEvent = new ClassModificationEvent(newName);`
+
+`storage.addEvent(modEvent);`
+
+This demonstrates the same adaptation process for class-related notifications.
+
+## Benefits
+
+* Separates BlueJ-specific event handling from the internal telemetry representation.
+* Allows external framework notifications to be converted into consistent project-specific event objects.
+* Reduces the need for the internal telemetry storage system to depend on BlueJ event classes.
+* Organises event processing by translating different notification types into their corresponding telemetry event types.
+* Helps isolate the telemetry model from changes to external event representations.
