@@ -11,7 +11,7 @@ These dependencies and plugins are configured in the project's pom.xml file.
 # (2) Test Suite Organisation
 The test suite is organised into 12 classes, each focusing on a particular component or area of functionality.
 
-Further detail can be found here: https://github.com/nirv-exe/bluej-telemetry-plugin/wiki/Tests
+Further detail can be found [text](url).
 
 # (3) Testing by Functionality
 ## Telemetry Event and Listener Testing
